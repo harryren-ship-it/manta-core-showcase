@@ -3,3 +3,17 @@
 @media(max-width:640px){.wrap{width:91%}.bar{height:55px}.brand{font-size:17px;gap:6px}.bar nav{font-size:12px;gap:13px}.mark{width:23px}.hero{display:block;padding:32px 0 23px}.hero h1{font-size:clamp(58px,14vw,82px);margin:12px 0}.hero h2{font-size:23px}.hero h2 br{display:none}.heroText p{font-size:14px;max-width:100%;margin:13px 0 16px}.heroFilm{margin-top:22px}.heroFilm figcaption{font-size:12px}.specs{grid-template-columns:1fr 1fr;padding:19px 0;gap:17px 10px}.specs dd{font-size:16px}.specs dt{font-size:11px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tabs button{font-size:12px;padding:10px 1px}.stage{height:410px}.modelInfo{left:10px;top:11px}.tools button{padding:8px}.gestures span{display:block;margin-left:0}.grid{grid-template-columns:1fr;gap:22px}.details{padding:17px}.end{display:block}.thanks{margin-top:33px}.sectionHead h2{font-size:32px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #canvasframe{position:absolute;inset:32px 12px 60px;width:auto;height:auto}.heroText p{max-width:37ch}
+.credit{margin-top:20px}
+.hero h1{margin-top:0}
+.heroText p,.details p,.sectionHead p,.end p{font-size:16px}
+.specs dt{font-size:13px}
+.tools{box-shadow:none}
+@media(max-width:640px){.bar nav,.tabs button,.heroFilm figcaption{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+  .action,.tabs button,.tools button{transition:color .18s,background-color .18s}
+  .action b{transition:transform .18s}
+  .action:hover b,.action:focus-visible b{transform:translate(2px,-2px)}
+  .heroText h2,.heroText p,.heroFilm,.specs>div{animation:settle .45s cubic-bezier(.2,.7,.2,1) both}
+  .heroFilm,.specs>div:nth-child(2n){animation-delay:.08s}
+  @keyframes settle{from{transform:translateY(5px);opacity:.8}to{transform:translateY(0);opacity:1}}
+}
