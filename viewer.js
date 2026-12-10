@@ -9,7 +9,9 @@ const models = [
   ['mod1_hull','耐压干舱','PMMA Ø100 / Ø90 × 380 mm'],
   ['mod2_wet_payload','快拆湿载荷','75 × 25 mm 玻片 · 三组快接'],
   ['mod3_propulsion','翼壳推进','4 × T200 · 闭孔泡棉 1.05 L'],
-  ['mod4_electronics','电控通信','4S2P 10 Ah · 6 W 太阳能板']
+  ['mod4_electronics','电控通信','4S2P 10 Ah · 6 W 太阳能板'],
+  ['integration_lumina','LUMINA 接入仿真','光学隔窗 · 三路快接 · 废液端负压'],
+  ['integration_lumotherm','LumoTherm 扩展接入','干舱控制接口 · 外置温控舱 · 供液支路']
 ];
 const $ = id => document.getElementById(id);
 const host = $('canvasframe'), message = $('loading'), progress = message.querySelector('progress');
@@ -83,6 +85,7 @@ function start() {
   }
   async function choose(index) {
     const token=++serial;current=index;
+    renderer.toneMappingExposure=index>=6 ? .52 : 1.15;
     const [file,name,spec]=models[index];
     $('modelName').textContent=name;$('modelSpec').textContent=spec;
     for(const [i,b] of tabs.entries()) b.setAttribute('aria-pressed',String(i===index));
